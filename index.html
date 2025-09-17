@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaEn Aquacare</title>
+    
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #FFFFFF;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            width: 350px;
+        }
+
+        .container {
+            text-align: center;
+            background-color: #f0f0f0;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid #ddd;
+            width: 100%;
+        }
+
+        .container-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 2em;
+            margin: 0;
+            margin-bottom: 5px;
+        }
+        
+        h1 span.saen {
+            color: #1A3E73;
+            font-weight: bold;
+        }
+        
+        h1 span.aquacare {
+            color: #4CAF50;
+        }
+
+        .tagline {
+            font-size: 1.1em;
+            color: #555;
+            font-style: italic;
+            margin: 0;
+        }
+
+        .status-box {
+            background-color: #e0e0e0;
+            border-radius: 8px;
+            padding: 10px;
+            margin-top: 20px;
+        }
+
+        .status-box p {
+            margin: 0;
+            color: #666;
+            font-weight: bold;
+        }
+
+        #status-connection {
+            color: red;
+            font-weight: bold;
+        }
+        
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 15px 0;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            margin-top: 15px;
+        }
+        
+        button:hover:not(:disabled) {
+            background-color: #2980b9;
+        }
+        
+        button:disabled {
+            background-color: #aaa;
+            cursor: not-allowed;
+        }
+
+        .mode-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        
+        .mode-buttons button {
+            width: 50%;
+        }
+        
+        .control-group {
+            width: 100%;
+            margin-top: 25px;
+        }
+
+        .control-group h2 {
+            font-size: 1.2em;
+            color: #1A3E73;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+        }
+
+        .control-buttons {
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .data-panel {
+            text-align: left;
+            width: 100%;
+        }
+
+        .data-panel h2 {
+            font-size: 1.2em;
+            color: #1A3E73;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+        }
+
+        .data-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        #temperature, #volume, #tds {
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        
+        #temperature { color: #e74c3c; }
+        #volume { color: #3498db; }
+        #tds { color: #2ecc71; }
+
+        .toggle-btn.on {
+            background-color: #2ecc71;
+        }
+
+        .toggle-btn.off {
+            background-color: #e74c3c;
+        }
+
+        .toggle-btn.on:hover {
+            background-color: #27ae60;
+        }
+        
+        .toggle-btn.off:hover {
+            background-color: #c0392b;
+        }
+        
+        .toggle-mode-btn.active {
+            background-color: #2980b9;
+        }
+        
+        .toggle-mode-btn:not(.active) {
+            background-color: #aaa;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="container">
+            <div class="container-header">
+                <h1><span class="saen">bakti BCA</span> <span class="aquacare"></span></h1>
+                <p class="tagline">Teacher Tech Championship</p>
+		<p class="tagline">(Inovasi Dari Timur)</p>
+            </div>
+                <h1><span class="saen">SaEn</span> <span class="aquacare">Aquacare</span></h1>
+                <p class="tagline">Nurturing Aquatic Environments</p>
+            </div>
+
+            <div class="status-box">
+                <p>Status Koneksi: <span id="status-connection">Tidak Terhubung</span></p>
+            </div>
+
+            <button id="connectBtn">Hubungkan ke Micro:bit</button>
+
+            <div class="mode-buttons">
+                <button id="manualBtn" class="toggle-mode-btn">Manual</button>
+                <button id="autoBtn" class="toggle-mode-btn">Otomatis</button>
+            </div>
+
+            <div class="data-panel">
+                <h2>Data Real-time</h2>
+                <div class="data-item">
+                    <span>Suhu:</span>
+                    <span id="temperature">- °C</span>
+                </div>
+                <div class="data-item">
+                    <span>Volume Air:</span>
+                    <span id="volume">- ml</span>
+                </div>
+                <div class="data-item">
+                    <span>TDS:</span>
+                    <span id="tds">- ppm</span>
+                </div>
+            </div>
+
+            <hr>
+
+            <div class="control-group">
+                <h2>Kontrol Pompa</h2>
+                <button id="pump1ToggleBtn" class="toggle-btn off" data-state="off">Pompa 1 Mati</button>
+                <button id="pump2ToggleBtn" class="toggle-btn off" data-state="off">Pompa 2 Mati</button>
+            </div>
+
+            <div class="control-group">
+                <h2>Kontrol Keran</h2>
+                <button id="servo1ToggleBtn" class="toggle-btn off" data-state="off">Keran 1 Tutup</button>
+                <button id="servo2ToggleBtn" class="toggle-btn off" data-state="off">Keran 2 Tutup</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const UART_SERVICE_UUID = '6e400001-b5a3-f393-e0a9-e50e24dcca9e';
+        const UART_RX_CHARACTERISTIC_UUID = '6e400002-b5a3-f393-e0a9-e50e24dcca9e';
+        const UART_TX_CHARACTERISTIC_UUID = '6e400003-b5a3-f393-e0a9-e50e24dcca9e';
+        
+        let uartTxCharacteristic;
+        let uartRxCharacteristic;
+        let currentMode = 'manual';
+
+        const connectBtn = document.getElementById('connectBtn');
+        const statusConnection = document.getElementById('status-connection');
+        const manualBtn = document.getElementById('manualBtn');
+        const autoBtn = document.getElementById('autoBtn');
+        const pump1ToggleBtn = document.getElementById('pump1ToggleBtn');
+        const pump2ToggleBtn = document.getElementById('pump2ToggleBtn');
+        const servo1ToggleBtn = document.getElementById('servo1ToggleBtn');
+        const servo2ToggleBtn = document.getElementById('servo2ToggleBtn');
+        const temperatureDisplay = document.getElementById('temperature');
+        const volumeDisplay = document.getElementById('volume');
+        const tdsDisplay = document.getElementById('tds');
+
+        // Initial state for mode buttons
+        manualBtn.classList.add('active');
+
+        // Initial state for control buttons
+        disableControlButtons();
+
+        function enableControlButtons() {
+            pump1ToggleBtn.disabled = false;
+            pump2ToggleBtn.disabled = false;
+            servo1ToggleBtn.disabled = false;
+            servo2ToggleBtn.disabled = false;
+            manualBtn.disabled = false;
+            autoBtn.disabled = false;
+        }
+
+        function disableControlButtons() {
+            pump1ToggleBtn.disabled = true;
+            pump2ToggleBtn.disabled = true;
+            servo1ToggleBtn.disabled = true;
+            servo2ToggleBtn.disabled = true;
+            manualBtn.disabled = true;
+            autoBtn.disabled = true;
+        }
+
+        async function sendCommand(command) {
+            if (!uartTxCharacteristic) {
+                console.error('Micro:bit tidak terhubung.');
+                return;
+            }
+            try {
+                const encoder = new TextEncoder('utf-8');
+                const data = encoder.encode(command + '\n');
+                await uartTxCharacteristic.writeValue(data);
+                console.log(`Perintah dikirim: ${command}`);
+            } catch (error) {
+                console.error('Gagal mengirim perintah:', error);
+            }
+        }
+
+        function handleUartNotification(event) {
+            const value = event.target.value;
+            const decoder = new TextDecoder('utf-8');
+            const receivedData = decoder.decode(value).trim();
+            console.log(`Data diterima: ${receivedData}`);
+            
+            if (receivedData.startsWith('T')) {
+                const tempValue = receivedData.substring(1);
+                temperatureDisplay.textContent = `${tempValue} °C`;
+            } else if (receivedData.startsWith('V')) {
+                const volValue = receivedData.substring(1);
+                volumeDisplay.textContent = `${volValue} ml`;
+            } else if (receivedData.startsWith('D')) {
+                const tdsValue = receivedData.substring(1);
+                tdsDisplay.textContent = `${tdsValue} ppm`;
+            }
+        }
+
+        async function connectToMicrobit() {
+            try {
+                statusConnection.textContent = 'Mencari...';
+                disableControlButtons();
+                const device = await navigator.bluetooth.requestDevice({
+                    filters: [{ services: [UART_SERVICE_UUID] }]
+                });
+
+                statusConnection.textContent = 'Menghubungkan...';
+                const server = await device.gatt.connect();
+
+                statusConnection.textContent = 'Mendapatkan layanan...';
+                const service = await server.getPrimaryService(UART_SERVICE_UUID);
+
+                statusConnection.textContent = 'Mendapatkan karakteristik...';
+                uartTxCharacteristic = await service.getCharacteristic(UART_TX_CHARACTERISTIC_UUID);
+                uartRxCharacteristic = await service.getCharacteristic(UART_RX_CHARACTERISTIC_UUID);
+
+                await uartRxCharacteristic.startNotifications();
+                uartRxCharacteristic.addEventListener('characteristicvaluechanged', handleUartNotification);
+
+                statusConnection.textContent = 'Terhubung!';
+                enableControlButtons();
+                
+                device.addEventListener('gattserverdisconnected', () => {
+                    statusConnection.textContent = 'Terputus';
+                    console.log('Koneksi terputus.');
+                    disableControlButtons();
+                });
+
+            } catch (error) {
+                console.error('Koneksi gagal:', error);
+                statusConnection.textContent = `Gagal Terhubung`;
+                disableControlButtons();
+            }
+        }
+
+        function togglePump(button, name) {
+            if (currentMode === 'otomatis') return;
+            const currentState = button.getAttribute('data-state');
+            if (currentState === 'off') {
+                button.textContent = `${name} Hidup`;
+                button.setAttribute('data-state', 'on');
+                button.classList.remove('off');
+                button.classList.add('on');
+                sendCommand(`${name.toLowerCase()}_on`);
+            } else {
+                button.textContent = `${name} Mati`;
+                button.setAttribute('data-state', 'off');
+                button.classList.remove('on');
+                button.classList.add('off');
+                sendCommand(`${name.toLowerCase()}_off`);
+            }
+        }
+        
+        function toggleServo(button, name) {
+            if (currentMode === 'otomatis') return;
+            const currentState = button.getAttribute('data-state');
+            if (currentState === 'off') {
+                button.textContent = `${name} Buka`;
+                button.setAttribute('data-state', 'on');
+                button.classList.remove('off');
+                button.classList.add('on');
+                sendCommand(`${name.toLowerCase()}_open`);
+            } else {
+                button.textContent = `${name} Tutup`;
+                button.setAttribute('data-state', 'off');
+                button.classList.remove('on');
+                button.classList.add('off');
+                sendCommand(`${name.toLowerCase()}_close`);
+            }
+        }
+
+        function setMode(mode) {
+            currentMode = mode;
+            if (mode === 'manual') {
+                manualBtn.classList.add('active');
+                autoBtn.classList.remove('active');
+                sendCommand('mode_manual');
+            } else {
+                manualBtn.classList.remove('active');
+                autoBtn.classList.add('active');
+                sendCommand('mode_otomatis');
+            }
+        }
+
+        connectBtn.addEventListener('click', connectToMicrobit);
+        pump1ToggleBtn.addEventListener('click', () => togglePump(pump1ToggleBtn, 'Pompa 1'));
+        pump2ToggleBtn.addEventListener('click', () => togglePump(pump2ToggleBtn, 'Pompa 2'));
+        servo1ToggleBtn.addEventListener('click', () => toggleServo(servo1ToggleBtn, 'Keran 1'));
+        servo2ToggleBtn.addEventListener('click', () => toggleServo(servo2ToggleBtn, 'Keran 2'));
+        manualBtn.addEventListener('click', () => setMode('manual'));
+        autoBtn.addEventListener('click', () => setMode('otomatis'));
+    </script>
+</body>
+</html>
